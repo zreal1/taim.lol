@@ -35,7 +35,7 @@ function postHtml(slug, title, description, version) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escHtml(title)} — taim.lol</title>
-  <meta name="description" content="${escHtml(description || title)}" />
+  <meta name="description" content="${escHtml(title)}" />
   <meta name="author" content="Taim" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="${siteUrl}/blog/${escHtml(slug)}/" />
