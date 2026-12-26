@@ -26,11 +26,11 @@ function renderProjects(id) {
   if (!el) return;
   const cards = projects.map((p) => `
     <div class="card">
-      <a href="${esc(safeUrl(p.blog || p.url))}" style="text-decoration: none; color: inherit; display: block;">
+      <div>
         <div class="card-top"><span class="subdomain">${esc(p.subdomain)}</span></div>
         <h3 style="margin-top: 14px;">${esc(p.name)}</h3>
         <p>${esc(p.description)}</p>
-      </a>
+      </div>
       <div class="card-bottom">
         <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="card-actions">
