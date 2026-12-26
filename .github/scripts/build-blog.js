@@ -28,7 +28,7 @@ function escHtml(s) {
   }[c]));
 }
 
-function postHtml(slug, title, description, version) {
+function postHtml(slug, title, description, date, contentHtml, version) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,7 +58,17 @@ function postHtml(slug, title, description, version) {
   </header>
 
   <main class="container">
-    <article id="post-article" data-slug="${escHtml(slug)}" class="section" style="max-width: 68ch;"></article>
+    <article id="post-article" data-slug="${escHtml(slug)}" class="section" style="max-width: 68ch;">
+      <div style="margin-bottom: 16px;">
+        <a href="../../blog.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">&larr; Back to Blog</a>
+      </div>
+      <h1 style="margin-bottom: 8px;">${escHtml(title)}</h1>
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; color: var(--text-muted); font-size: 0.9rem;">
+        <span>${escHtml(date)}</span>
+        <button id="post-share-btn" class="btn btn-sm" type="button">Share</button>
+      </div>
+      <div class="post-content">${contentHtml}</div>
+    </article>
   </main>
 
   <footer class="site-footer">
@@ -78,6 +88,44 @@ function postHtml(slug, title, description, version) {
 `;
 }
 
+function safeUrl(u) {
+  const s = String(u || "").trim();
+  return /^(https?:\/\/|\/|#|\.)/i.test(s) ? s : "#";
+}
+
+function mdToHtml(body) {
+  const inline = (s) => escHtml(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, url) =>
+      `<a href="${escHtml(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${text}</a>`
+    );
+  const lines = body.split(/\r?\n/);
+  let html = "";
+  let inList = false;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      if (inList) { html += "</ul>"; inList = false; }
+      continue;
+    }
+    if (line.startsWith("## ")) {
+      if (inList) { html += "</ul>"; inList = false; }
+      html += `<h2>${inline(line.slice(3))}</h2>`;
+    } else if (line.startsWith("# ")) {
+      if (inList) { html += "</ul>"; inList = false; }
+      html += `<h1>${inline(line.slice(2))}</h1>`;
+    } else if (line.startsWith("- ")) {
+      if (!inList) { html += "<ul>"; inList = true; }
+      html += `<li>${inline(line.slice(2))}</li>`;
+    } else {
+      if (inList) { html += "</ul>"; inList = false; }
+      html += `<p>${inline(line)}</p>`;
+    }
+  }
+  if (inList) html += "</ul>";
+  return html;
+}
+
 function loadPosts(version) {
   if (!fs.existsSync(blogDir)) return [];
   const files = fs.readdirSync(blogDir).filter((f) => f.endsWith(".md")).sort();
@@ -87,14 +135,15 @@ function loadPosts(version) {
     const slug = path.basename(file, ".md");
     if (!/^[a-zA-Z0-9_-]+$/.test(slug)) continue;
     const raw = fs.readFileSync(path.join(blogDir, file), "utf8");
-    const { meta } = parseFrontmatter(raw);
+    const { meta, body } = parseFrontmatter(raw);
     const title = meta.title || slug;
     const date = meta.date || "";
     const excerpt = meta.excerpt || "";
+    const contentHtml = mdToHtml(body);
 
     const outDir = path.join(blogDir, slug);
     fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, "index.html"), postHtml(slug, title, excerpt, version), "utf8");
+    fs.writeFileSync(path.join(outDir, "index.html"), postHtml(slug, title, excerpt, date, contentHtml, version), "utf8");
 
     posts.push({ slug, title, date, excerpt });
   }

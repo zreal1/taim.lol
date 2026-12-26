@@ -131,6 +131,13 @@ function parseMarkdown(md) {
 async function initPost() {
   const el = document.getElementById("post-article");
   if (!el) return;
+  const existingShare = document.getElementById("post-share-btn");
+  if (existingShare) {
+    const h1 = el.querySelector("h1");
+    const title = h1 ? h1.textContent : document.title;
+    existingShare.addEventListener("click", () => shareUrl(location.href, title, existingShare));
+    return;
+  }
   const slug = el.getAttribute("data-slug") || new URLSearchParams(location.search).get("slug");
   const backHref = el.getAttribute("data-slug") ? "../../blog.html" : "blog.html";
   const mdPath = el.getAttribute("data-slug") ? `../${encodeURIComponent(slug)}.md` : `blog/${encodeURIComponent(slug)}.md`;
