@@ -16,9 +16,9 @@ window.SITE_DATA = {
   "posts": [
     {
       "slug": "toolscart",
-      "title": "toolscart",
+      "title": "ToolScart",
       "date": "",
-      "excerpt": ""
+      "excerpt": "ToolScart is a collection of fast, free, browser-based tools built to make everyday development work simpler."
     }
   ]
 };

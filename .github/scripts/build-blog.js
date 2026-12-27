@@ -90,39 +90,62 @@ function postHtml(slug, title, description, date, contentHtml, version) {
 
 function safeUrl(u) {
   const s = String(u || "").trim();
-  return /^(https?:\/\/|\/|#|\.)/i.test(s) ? s : "#";
+  return /^(https?:\/\/|mailto:|\/|#|\.)/i.test(s) ? s : "#";
 }
 
 function mdToHtml(body) {
   const inline = (s) => escHtml(s)
+    .replace(/\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^)]+)\)/g, (_, alt, img, url) =>
+      `<a href="${escHtml(safeUrl(url))}" target="_blank" rel="noopener noreferrer"><img src="${escHtml(safeUrl(img))}" alt="${alt}" loading="lazy" style="display:inline-block;vertical-align:middle;" /></a>`
+    )
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, img) =>
+      `<img src="${escHtml(safeUrl(img))}" alt="${alt}" loading="lazy" />`
+    )
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, url) =>
       `<a href="${escHtml(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${text}</a>`
     );
   const lines = body.split(/\r?\n/);
   let html = "";
-  let inList = false;
+  let listType = null;
+  const closeList = () => {
+    if (listType) { html += `</${listType}>`; listType = null; }
+  };
   for (const raw of lines) {
     const line = raw.trim();
-    if (!line) {
-      if (inList) { html += "</ul>"; inList = false; }
-      continue;
-    }
-    if (line.startsWith("## ")) {
-      if (inList) { html += "</ul>"; inList = false; }
+    if (!line) { closeList(); continue; }
+    if (line.startsWith("#### ")) {
+      closeList();
+      html += `<h4>${inline(line.slice(5))}</h4>`;
+    } else if (line.startsWith("### ")) {
+      closeList();
+      html += `<h3>${inline(line.slice(4))}</h3>`;
+    } else if (line.startsWith("## ")) {
+      closeList();
       html += `<h2>${inline(line.slice(3))}</h2>`;
     } else if (line.startsWith("# ")) {
-      if (inList) { html += "</ul>"; inList = false; }
+      closeList();
       html += `<h1>${inline(line.slice(2))}</h1>`;
-    } else if (line.startsWith("- ")) {
-      if (!inList) { html += "<ul>"; inList = true; }
-      html += `<li>${inline(line.slice(2))}</li>`;
+    } else if (/^[-*]\s+/.test(line)) {
+      if (listType !== "ul") { closeList(); html += "<ul>"; listType = "ul"; }
+      html += `<li>${inline(line.replace(/^[-*]\s+/, ""))}</li>`;
+    } else if (/^\d+\.\s+/.test(line)) {
+      if (listType !== "ol") { closeList(); html += "<ol>"; listType = "ol"; }
+      html += `<li>${inline(line.replace(/^\d+\.\s+/, ""))}</li>`;
+    } else if (line.startsWith("> ")) {
+      closeList();
+      html += `<blockquote>${inline(line.slice(2))}</blockquote>`;
+    } else if (/^---+$/.test(line)) {
+      closeList();
+      html += "<hr />";
     } else {
-      if (inList) { html += "</ul>"; inList = false; }
+      closeList();
       html += `<p>${inline(line)}</p>`;
     }
   }
-  if (inList) html += "</ul>";
+  closeList();
   return html;
 }
 
@@ -136,9 +159,12 @@ function loadPosts(version) {
     if (!/^[a-zA-Z0-9_-]+$/.test(slug)) continue;
     const raw = fs.readFileSync(path.join(blogDir, file), "utf8");
     const { meta, body } = parseFrontmatter(raw);
-    const title = meta.title || slug;
+    const bodyLines = body.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const h1Line = bodyLines.find((l) => l.startsWith("# "));
+    const firstPara = bodyLines.find((l) => !/^(#|>|-|\*|\d+\.|\[!\[|!\[|---)/.test(l));
+    const title = meta.title || (h1Line ? h1Line.slice(2).trim() : slug);
     const date = meta.date || "";
-    const excerpt = meta.excerpt || "";
+    const excerpt = meta.excerpt || (firstPara ? firstPara.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "").slice(0, 160) : "");
     const contentHtml = mdToHtml(body);
 
     const outDir = path.join(blogDir, slug);
