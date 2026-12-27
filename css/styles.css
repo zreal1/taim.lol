@@ -246,10 +246,14 @@ pre {
 .subdomain {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--accent);
+  color: #1d4ed8;
   background: var(--accent-soft);
   padding: 3px 8px;
   border-radius: 6px;
+}
+
+[data-theme="dark"] .subdomain {
+  color: #93c5fd;
 }
 
 .card h3 {

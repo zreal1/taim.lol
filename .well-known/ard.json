@@ -1,0 +1,35 @@
+{
+  "name": "taim.lol",
+  "description": "Personal portfolio, blog, and open-source project hub by Taim (zreal1 / feedtree).",
+  "url": "https://taim.lol/",
+  "llms": "https://taim.lol/llms.txt",
+  "sitemap": "https://taim.lol/sitemap.xml",
+  "contact": "https://taim.lol/#contact",
+  "resources": [
+    {
+      "name": "Home",
+      "url": "https://taim.lol/",
+      "type": "webpage"
+    },
+    {
+      "name": "Blog",
+      "url": "https://taim.lol/blog.html",
+      "type": "blog"
+    },
+    {
+      "name": "Privacy Policy",
+      "url": "https://taim.lol/privacy.html",
+      "type": "policy"
+    },
+    {
+      "name": "LLMs Index",
+      "url": "https://taim.lol/llms.txt",
+      "type": "llms-txt"
+    },
+    {
+      "name": "ToolsCart",
+      "url": "https://toolscart.org",
+      "type": "project"
+    }
+  ]
+}
