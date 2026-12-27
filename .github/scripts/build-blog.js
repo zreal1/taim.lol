@@ -137,6 +137,9 @@ function mdToHtml(body) {
     } else if (line.startsWith("> ")) {
       closeList();
       html += `<blockquote>${inline(line.slice(2))}</blockquote>`;
+    } else if (/^https:\/\/github\.com\/user-attachments\/assets\/[a-zA-Z0-9-]+$/.test(line) || /^https?:\/\/\S+\.(mp4|webm|mov)(\?\S*)?$/i.test(line)) {
+      closeList();
+      html += `<video controls playsinline preload="metadata" style="width:100%;max-width:100%;border-radius:12px;margin:16px 0;" src="${escHtml(line)}"></video>`;
     } else if (/^---+$/.test(line)) {
       closeList();
       html += "<hr />";

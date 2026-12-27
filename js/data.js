@@ -17,8 +17,8 @@ window.SITE_DATA = {
     {
       "slug": "toolscart",
       "title": "ToolScart",
-      "date": "",
-      "excerpt": "ToolScart is a collection of fast, free, browser-based tools built to make everyday development work simpler."
+      "date": "2026-12-27",
+      "excerpt": "Fast, free, browser-based developer tools. Open source and private by default."
     }
   ]
 };

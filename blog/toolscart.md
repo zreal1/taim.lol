@@ -1,3 +1,9 @@
+---
+title: ToolScart
+date: 2026-12-27
+excerpt: Fast, free, browser-based developer tools. Open source and private by default.
+---
+
 # ToolScart
 
 ## Developer-first tools. Open source. Private by default.
@@ -5,6 +11,8 @@
 ToolScart is a collection of fast, free, browser-based tools built to make everyday development work simpler.
 
 Format data, encode and decode values, generate identifiers, test regular expressions, create CSS snippets, and more, without signing in or switching between multiple websites.
+
+https://github.com/user-attachments/assets/3c0e4dd8-4d26-477b-b8fa-fdaa4c22ce09
 
 [Visit ToolScart](https://toolscart.org)
 
