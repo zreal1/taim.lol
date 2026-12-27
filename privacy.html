@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://taim.lol/privacy.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=1798400233165" />
+  <link rel="stylesheet" href="css/styles.css?v=1798406856928" />
 </head>
 <body>
   <header class="site-header">
@@ -21,6 +21,7 @@
         <a href="index.html#projects">Projects</a>
         <a href="index.html#contact">Contact</a>
         <a href="blog.html">Blog</a>
+        <a class="active" href="privacy.html">Privacy</a>
         <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
       </nav>
     </div>
@@ -41,6 +42,17 @@
       <h2>No Third-Party Trackers or Analytics</h2>
       <p style="color: var(--text-muted);">
         This website does not use any third-party trackers, analytics services, advertising scripts, or tracking cookies.
+      </p>
+
+      <h2>Anonymous Analytics (Cloudflare Workers)</h2>
+      <p style="color: var(--text-muted);">
+        This website uses a self-hosted <strong>Cloudflare Worker</strong> running on this same domain (<code>/_a/hit</code>) to count anonymous page views. When a page loads, it sends one lightweight request that increments a daily counter for that page path (for example, <code>2026-12-28:/</code>).
+      </p>
+      <p style="color: var(--text-muted);">
+        <strong>What is never collected or stored:</strong> IP addresses, visitor hashes, User-Agent strings, countries, regions, browser types, device types, operating systems, personal data, third-party trackers, or external JS tracking scripts. Automated bots and crawlers are filtered out in memory and discarded immediately.
+      </p>
+      <p style="color: var(--text-muted);">
+        <strong>In short:</strong> I only see how many times each page was viewed per day — nothing about who you are.
       </p>
 
       <h2>Local Storage &amp; External Media</h2>
@@ -65,7 +77,7 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=1798400233165"></script>
-  <script src="js/app.js?v=1798400233165"></script>
+  <script src="js/data.js?v=1798406856928"></script>
+  <script src="js/app.js?v=1798406856928"></script>
 </body>
 </html>

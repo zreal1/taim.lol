@@ -52,6 +52,7 @@ function postHtml(slug, title, description, date, contentHtml, version) {
         <a href="../../index.html#projects">Projects</a>
         <a href="../../index.html#contact">Contact</a>
         <a class="active" href="../../blog.html">Blog</a>
+        <a href="../../privacy.html">Privacy</a>
         <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
       </nav>
     </div>

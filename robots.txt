@@ -40,5 +40,6 @@ Allow: /
 User-agent: *
 Allow: /
 Disallow: /.github/
+Disallow: /_a/
 
 Sitemap: https://taim.lol/sitemap.xml

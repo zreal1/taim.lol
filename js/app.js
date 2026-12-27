@@ -199,6 +199,34 @@ function initBlog() {
   update();
 }
 
+const ANALYTICS_URL = "/_a/hit";
+
+function sendHit() {
+  fetch(`${ANALYTICS_URL}?p=${encodeURIComponent(location.pathname)}`, {
+    method: "POST",
+    credentials: "omit"
+  }).catch(() => {});
+}
+
+function initNavActive() {
+  const links = Array.from(document.querySelectorAll(".nav-links a"));
+  if (!links.length) return;
+  const setActiveByHash = () => {
+    const hash = location.hash;
+    if (hash && ["#about", "#projects", "#contact"].includes(hash)) {
+      links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === hash));
+    }
+  };
+  links.forEach((a) => {
+    a.addEventListener("click", () => {
+      links.forEach((l) => l.classList.remove("active"));
+      a.classList.add("active");
+    });
+  });
+  window.addEventListener("hashchange", setActiveByHash);
+  setActiveByHash();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const saved = localStorage.getItem(THEME_KEY);
   const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
@@ -210,4 +238,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProjects("projects-grid");
   initBlog();
   initPost();
+  initNavActive();
+  sendHit();
 });
