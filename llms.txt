@@ -6,7 +6,7 @@
 - [toolscart](https://toolscart.org): Fast, free, browser-based developer tools. Open source and private by default.
 
 ## Blog
-- [ToolScart — Developer-first tools. Open source. Private by default.](https://taim.lol/blog/toolscart/) (2026-12-26 15:47)
+- [toolscart](https://taim.lol/blog/toolscart/)
 
 ## Pages
 - [Home](https://taim.lol/)

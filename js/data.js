@@ -16,9 +16,9 @@ window.SITE_DATA = {
   "posts": [
     {
       "slug": "toolscart",
-      "title": "ToolScart — Developer-first tools. Open source. Private by default.",
-      "date": "2026-12-26 15:47",
-      "excerpt": "A collection of fast, free, browser-based tools built to make everyday development work simpler."
+      "title": "toolscart",
+      "date": "",
+      "excerpt": ""
     }
   ]
 };
