@@ -15,6 +15,12 @@ window.SITE_DATA = {
   ],
   "posts": [
     {
+      "slug": "cf-tiny-analytics",
+      "title": "cf-tiny-analytics",
+      "date": "2026-12-28",
+      "excerpt": "Privacy-first, server-side analytics system for Cloudflare Workers. Zero cookies, zero trackers, zero stored IP addresses."
+    },
+    {
       "slug": "toolscart",
       "title": "ToolScart",
       "date": "2026-12-27",
