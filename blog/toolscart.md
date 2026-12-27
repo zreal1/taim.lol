@@ -6,11 +6,6 @@ excerpt: A collection of fast, free, browser-based tools built to make everyday 
 
 ToolScart is a collection of fast, free, browser-based tools built to make everyday development work simpler. Format data, encode and decode values, generate identifiers, test regular expressions, create CSS snippets, and more, without signing in or switching between multiple websites.
 
-
-https://github.com/user-attachments/assets/3c0e4dd8-4d26-477b-b8fa-fdaa4c22ce09
-
-
-
 [Visit ToolScart](https://toolscart.org)
 
 ## Why ToolScart?
