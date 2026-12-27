@@ -39,7 +39,7 @@ function postHtml(slug, title, description, date, contentHtml, version) {
   <meta name="author" content="Taim" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="${siteUrl}/blog/${escHtml(slug)}/" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="../../css/styles.css?v=${version}" />
 </head>
 <body>
@@ -190,14 +190,20 @@ function bumpAssetVersions(version) {
 }
 
 function writeSitemap(posts) {
+  const today = new Date().toISOString().slice(0, 10);
   const urls = [
-    { loc: `${siteUrl}/`, freq: "weekly", prio: "1.0" },
-    { loc: `${siteUrl}/blog.html`, freq: "weekly", prio: "0.8" },
-    { loc: `${siteUrl}/privacy.html`, freq: "monthly", prio: "0.5" },
-    ...posts.map((p) => ({ loc: `${siteUrl}/blog/${p.slug}/`, freq: "monthly", prio: "0.7" }))
+    { loc: `${siteUrl}/`, lastmod: today, freq: "weekly", prio: "1.0" },
+    { loc: `${siteUrl}/blog.html`, lastmod: today, freq: "weekly", prio: "0.8" },
+    { loc: `${siteUrl}/privacy.html`, lastmod: today, freq: "monthly", prio: "0.5" },
+    ...posts.map((p) => ({
+      loc: `${siteUrl}/blog/${p.slug}/`,
+      lastmod: /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : today,
+      freq: "monthly",
+      prio: "0.7"
+    }))
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
-    urls.map((u) => `  <url>\n    <loc>${escHtml(u.loc)}</loc>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.prio}</priority>\n  </url>`).join("\n")
+    urls.map((u) => `  <url>\n    <loc>${escHtml(u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.prio}</priority>\n  </url>`).join("\n")
   }\n</urlset>\n`;
   fs.writeFileSync("sitemap.xml", xml, "utf8");
 }
