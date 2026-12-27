@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cf-tiny-analytics — taim.lol</title>
-  <meta name="description" content="cf-tiny-analytics" />
+  <title>cf-tiny-analytics — Privacy-First Analytics for Cloudflare Workers — taim.lol</title>
+  <meta name="description" content="cf-tiny-analytics — Privacy-First Analytics for Cloudflare Workers" />
   <meta name="author" content="Taim" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://taim.lol/blog/cf-tiny-analytics/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="../../css/styles.css?v=1798415484662" />
+  <link rel="stylesheet" href="../../css/styles.css?v=1798415831002" />
 </head>
 <body>
   <header class="site-header">
@@ -32,12 +32,12 @@
       <div style="margin-bottom: 16px;">
         <a href="../../blog.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">&larr; Back to Blog</a>
       </div>
-      <h1 style="margin-bottom: 8px;">cf-tiny-analytics</h1>
+      <h1 style="margin-bottom: 8px;">cf-tiny-analytics — Privacy-First Analytics for Cloudflare Workers</h1>
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; color: var(--text-muted); font-size: 0.9rem;">
         <span>2026-12-28</span>
         <button id="post-share-btn" class="btn btn-sm" type="button">Share</button>
       </div>
-      <div class="post-content"><h1>cf-tiny-analytics</h1><h2>Privacy-first, server-side analytics for Cloudflare Workers.</h2><p><strong>cf-tiny-analytics</strong> is a lightweight, open-source analytics system that runs entirely on your own Cloudflare account using <strong>Workers + KV</strong>.</p><p>It gives you clean page-view stats and optional unique daily visitors without cookies, third-party scripts, or stored IP addresses.</p><p><a href="https://cfa.taim.lol" target="_blank" rel="noopener noreferrer">Launch Site (cfa.taim.lol)</a> | <a href="https://github.com/zreal1/cf-tiny-analytics" target="_blank" rel="noopener noreferrer">View on GitHub</a></p><h2>Features</h2><ul><li>Same-origin endpoint on your own domain with any custom route prefix (e.g. <code>/_a</code>, <code>/_b</code>, <code>/_analytics</code>)</li><li>Zero cookies and zero third-party trackers</li><li>Automatic bot and crawler filtering</li><li>Dashboard table synced directly with your <code>sitemap.xml</code> (shows every page, even with 0 views)</li><li>Optional <strong>Unique Daily Visitors</strong> counter using a daily-rotating one-way SHA-256 hash (14-day TTL)</li><li>Private dashboard locked behind <strong>Cloudflare Zero Trust Access</strong> (One-time PIN)</li></ul><h2>Privacy</h2><p>Everything runs inside your own Cloudflare account. <strong>taim (taim.lol)</strong> has no connection to your project and cannot access any of your data or analytics.</p><h2>Get Started</h2><p>You can deploy it in a couple of minutes using the AI Agent Setup Prompt or manually with Wrangler — check the full guide at <a href="https://cfa.taim.lol" target="_blank" rel="noopener noreferrer">cfa.taim.lol</a>.</p></div>
+      <div class="post-content"><h1>cf-tiny-analytics</h1><h2>Privacy-first, server-side analytics for Cloudflare Workers.</h2><p><strong>cf-tiny-analytics</strong> is a minimal, open-source analytics tool built for people who want simple traffic numbers without third-party trackers, cookies, or bloat.</p><p>Everything runs inside your own Cloudflare account using <strong>Workers + KV</strong>, with a clean private dashboard locked behind <strong>Cloudflare Zero Trust Access</strong>.</p><ul><li>Live launch page: <a href="https://cfa.taim.lol" target="_blank" rel="noopener noreferrer">cfa.taim.lol</a></li><li>GitHub repository: <a href="https://github.com/zreal1/cf-tiny-analytics" target="_blank" rel="noopener noreferrer">github.com/zreal1/cf-tiny-analytics</a></li></ul><h2>What It Does</h2><ul><li>Runs on your own domain with any custom route prefix (e.g. <code>/_a</code>, <code>/_b</code>, <code>/_analytics</code>)</li><li>Counts anonymous page views with zero cookies and zero third-party scripts</li><li>Filters out automated bots and crawlers in memory</li><li>Normalizes URLs so <code>/blog.html</code> and <code>/blog</code> count together</li><li>Automatically syncs with your <code>sitemap.xml</code> so every page appears in the table — even with 0 views</li><li>Optional <strong>Unique Daily Visitors</strong> toggle using a daily-rotating one-way SHA-256 hash (14-day TTL)</li><li>Private <code>/stats</code> dashboard protected by <strong>Cloudflare Zero Trust Access</strong> (One-time PIN)</li></ul><h2>Privacy</h2><p><strong>taim (taim.lol)</strong> has no connection to your deployment and cannot access any of your data, analytics, or Cloudflare account.</p><h2>Get Started</h2><p>Use the built-in AI Agent Setup Prompt or deploy manually with Wrangler in a couple of minutes.</p><ul><li>Launch page &amp; setup guide: <a href="https://cfa.taim.lol" target="_blank" rel="noopener noreferrer">cfa.taim.lol</a></li><li>Source code: <a href="https://github.com/zreal1/cf-tiny-analytics" target="_blank" rel="noopener noreferrer">github.com/zreal1/cf-tiny-analytics</a></li></ul></div>
     </article>
   </main>
 
@@ -51,7 +51,7 @@
     </div>
   </footer>
 
-  <script src="../../js/data.js?v=1798415484662"></script>
-  <script src="../../js/app.js?v=1798415484662"></script>
+  <script src="../../js/data.js?v=1798415831002"></script>
+  <script src="../../js/app.js?v=1798415831002"></script>
 </body>
 </html>

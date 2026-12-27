@@ -16,9 +16,9 @@ window.SITE_DATA = {
   "posts": [
     {
       "slug": "cf-tiny-analytics",
-      "title": "cf-tiny-analytics",
+      "title": "cf-tiny-analytics — Privacy-First Analytics for Cloudflare Workers",
       "date": "2026-12-28",
-      "excerpt": "Privacy-first, server-side analytics system for Cloudflare Workers. Zero cookies, zero trackers, zero stored IP addresses."
+      "excerpt": "A minimal, open-source analytics system that runs on your own Cloudflare Workers + KV with zero cookies, zero trackers, and a Zero Trust dashboard."
     },
     {
       "slug": "toolscart",
