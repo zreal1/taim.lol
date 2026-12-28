@@ -3,6 +3,7 @@
 > Personal portfolio, blog, and open-source project hub by Taim (zreal1 / feedtree).
 
 ## Projects
+- [Cloudflare Analytics](https://cfa.taim.lol): Privacy-first, server-side analytics tool for Cloudflare Workers.
 - [toolscart](https://toolscart.org): Fast, free, browser-based developer tools. Open source and private by default.
 
 ## Blog
