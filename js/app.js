@@ -34,9 +34,9 @@ function renderProjects(id) {
       <div class="card-bottom">
         <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="card-actions">
-          <a class="btn btn-sm" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer">Visit</a>
-          ${p.github ? `<a class="btn btn-sm" href="${esc(safeUrl(p.github))}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
-          <button class="btn btn-sm share-btn" type="button" data-url="${esc(safeUrl(p.url))}" data-title="${esc(p.name)}">Share</button>
+          <a class="btn btn-sm" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${esc(p.name)}" title="Visit ${esc(p.name)}">Visit</a>
+          ${p.github ? `<a class="btn btn-sm" href="${esc(safeUrl(p.github))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} on GitHub" title="${esc(p.name)} GitHub repository">GitHub</a>` : ""}
+          <button class="btn btn-sm share-btn" type="button" data-url="${esc(safeUrl(p.url))}" data-title="${esc(p.name)}" aria-label="Share ${esc(p.name)}" title="Share ${esc(p.name)}">Share</button>
         </div>
       </div>
     </div>`).join("");
@@ -61,7 +61,7 @@ function renderPosts(id, list) {
         </a>
         <div style="display: flex; align-items: center; gap: 10px;">
           <div class="post-meta">${esc(p.date)}</div>
-          <button class="btn btn-sm share-post" type="button" data-url="${esc(fullUrl)}" data-title="${esc(p.title)}">Share</button>
+          <button class="btn btn-sm share-post" type="button" data-url="${esc(fullUrl)}" data-title="${esc(p.title)}" aria-label="Share ${esc(p.title)}" title="Share ${esc(p.title)}">Share</button>
         </div>
       </div>`;
     }).join("")

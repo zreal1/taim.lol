@@ -1,6 +1,13 @@
-# taim.lol
+# Taim Mahmoud (taim.lol)
 
-> Personal portfolio, blog, and open-source project hub by Taim (zreal1 / feedtree).
+> Personal portfolio, blog, and open-source project hub by Taim Mahmoud (taim / zreal1 / feedtree).
+
+## Contact
+- Email: me@taim.lol
+- GitHub: https://github.com/zreal1
+- X: https://x.com/taim_lol
+- Discord: https://discord.com/users/1135887708082941972
+- Steam: https://s.team/p/drgf-bkdt/nrdjbdcq
 
 ## Projects
 - [Cloudflare Analytics](https://cfa.taim.lol): Privacy-first, server-side analytics tool for Cloudflare Workers.

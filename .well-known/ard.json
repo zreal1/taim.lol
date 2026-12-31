@@ -1,10 +1,10 @@
 {
-  "name": "taim.lol",
-  "description": "Personal portfolio, blog, and open-source project hub by Taim (zreal1 / feedtree).",
+  "name": "Taim Mahmoud",
+  "description": "Personal portfolio, blog, and open-source project hub by Taim Mahmoud (taim / zreal1 / feedtree). Email: me@taim.lol.",
   "url": "https://taim.lol/",
   "llms": "https://taim.lol/llms.txt",
   "sitemap": "https://taim.lol/sitemap.xml",
-  "contact": "https://taim.lol/#contact",
+  "contact": "mailto:me@taim.lol",
   "resources": [
     {
       "name": "Home",
@@ -25,6 +25,11 @@
       "name": "LLMs Index",
       "url": "https://taim.lol/llms.txt",
       "type": "llms-txt"
+    },
+    {
+      "name": "Cloudflare Analytics (cf-tiny-analytics)",
+      "url": "https://cfa.taim.lol",
+      "type": "project"
     },
     {
       "name": "ToolsCart",
